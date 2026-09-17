@@ -87,7 +87,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(__cplusplus)
+#if defined(__cplusplus) && !defined(rLANG_CONFIG_ENABLE_KERNEL_MODE)
 #include <type_traits>
 #endif /* defined(__cplusplus) */
 
@@ -335,7 +335,9 @@ rLANG_DECLARE_MACHINE
 #if !defined(rLANG_CONTAINER_OF) && defined(__cplusplus)
 template <typename T, typename Member>
 inline T* rlang_foobar_container_of(Member* ptr, Member T::* member_ptr) {
+#ifndef rLANG_CONFIG_ENABLE_KERNEL_MODE
   static_assert(std::is_standard_layout_v<T>, "T must be a standard layout type");
+#endif /* rLANG_CONFIG_ENABLE_KERNEL_MODE */
   return reinterpret_cast<T*>(reinterpret_cast<char*>(ptr) - (char*)&((T*)nullptr->*member_ptr));
 }
 #define rLANG_CONTAINER_OF(ptr, type, member) ::machine::rlang_foobar_container_of(ptr, &type::member)

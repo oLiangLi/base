@@ -1,5 +1,10 @@
-#include "./scanner.h"
+﻿#include "./scanner.h"
 #include "../grammar/grammar.h"
+
+/**
+ *!
+ */
+#ifndef rLANG_CONFIG_ENABLE_KERNEL_MODE
 
 #include <algorithm>
 #include <cstdlib>
@@ -122,10 +127,9 @@ constexpr _Ty __std_abs(const _Ty& v) {
     longjmp(*execpt_handler, code);  \
   } while (0)
 
-    namespace {
-  constexpr uint32_t TAG = rLANG_DECLARE_MAGIC_Xs("Lex@0");
+namespace {
+constexpr uint32_t TAG = rLANG_DECLARE_MAGIC_Xs("Lex@0");
 }
-
 
 //
 // Memory management ...
@@ -170,7 +174,7 @@ void* rlLexicalScannerGenerator::scanner_memory_realloc(void* p, size_t n, size_
     if (!node)
       XDS_list_push_back(&memory_list_, origin);
   }
-  
+
   if (!node) {
     X_LEXICAL_FAILED(-ENOMEM, (TAG, "[*OOM*]memory.alloc failed %p %zd %zd", p, n, s));
     return nullptr;
@@ -181,12 +185,10 @@ void* rlLexicalScannerGenerator::scanner_memory_realloc(void* p, size_t n, size_
   return node + 1;
 }
 
-
 #ifdef _MSC_VER
 #pragma warning(push)
 #pragma warning(disable : 26495)  // C26495: rlLexicalScannerGenerator::value is uninitialized
 #endif                            /* _MSC_VER */
-
 
 rlLexicalScannerGenerator::rlLexicalScannerGenerator(Char* const cclflags__,
                                                      int* const nextecm__,
@@ -257,7 +259,7 @@ int rlLexicalScannerGenerator::CreateLexicalScannerGenerator(rlLexicalScannerGen
   int* const tecbck__ = (int*)&tecfwd__[CSIZE_ALIGN];
 
   auto* self = ::new (memory) rlLexicalScannerGenerator(cclflags__, nextecm__, ecgroup__, tecfwd__, tecbck__, CSIZE,
-                                                      sconCount, caseless, cclower, charmap);
+                                                        sconCount, caseless, cclower, charmap);
   assert((void*)self == memory);
 
   int rlCode = self->Execute([self] { return self->context_init(); });
@@ -277,7 +279,6 @@ void rlLexicalScannerGenerator::DestroyLexicalScannerGenerator(rlLexicalScannerG
   self->scanner_memory_clean();
   free(self);
 }
-
 
 int rlLexicalScannerGenerator::SetSconList(int count, const int* sconlist) {
   if (count > 0) {
@@ -606,7 +607,6 @@ void rlLexicalScannerGenerator::finish_define_rule(bool bol, int rule) {
   }
 }
 
-
 void rlLexicalScannerGenerator::set_scon_list(int count, const int scon_list[]) {
   if (count == SCON_ANY) {
     for (int i = 1; i <= SCON_COUNT; ++i)
@@ -820,7 +820,6 @@ int rlLexicalScannerGenerator::mkor(int first, int second) {
   finalst[first] = orend;
   return first;
 }
-
 
 int rlLexicalScannerGenerator::mkposcl(int state) {
   int eps;
@@ -1212,7 +1211,6 @@ void rlLexicalScannerGenerator::cmptmps() {
 
   free_array(tmpstorage);
 }
-
 
 void rlLexicalScannerGenerator::expand_nxt_chk() {
   int old_max = current_max_xpairs;
@@ -2098,7 +2096,6 @@ rlLexicalScannerGenerator::LexicalScanner_t rlLexicalScannerGenerator::GetLexica
   return scanner;
 }
 
-
 rlLexicalScannerGenerator::LexicalScanner_t* rlLexicalScannerGenerator::LexicalScannerClone(
     const LexicalScanner_t& scanner) {
   size_t size = sizeof(LexicalScanner_t) +
@@ -2160,3 +2157,7 @@ int rlLexicalScannerGenerator::LexicalRegexpHelper_t::yyNextState(int reason) {
 
 rLANG_DECLARE_END
 
+/**
+ *!
+ */
+#endif /* rLANG_CONFIG_ENABLE_KERNEL_MODE */
