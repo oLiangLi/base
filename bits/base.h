@@ -87,6 +87,16 @@
 #include <stdlib.h>
 #include <string.h>
 
+/**
+ *! The MINIMAL_WORLD macro is defined for environments where it is inconvenient to use --include to
+ *! force-include header files, so that the minimal feature set of rLANG can be used in those environments.
+ *!
+ *! 1) Espressif platform (ESP32, ESP32S3, etc.) it is a microcontroller platform
+ */
+#if defined(ESP_PLATFORM)
+#define rLANG_CONFIG_MINIMAL_WORLD
+#endif /* ESP_PLATFORM */
+
 #if defined(__cplusplus) && !defined(rLANG_CONFIG_ENABLE_KERNEL_MODE)
 #include <type_traits>
 #endif /* defined(__cplusplus) */

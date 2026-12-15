@@ -1119,7 +1119,7 @@ export function CreateGenerator(handler: Handler, caseless: boolean, bindings: B
     function link(a: integer, b: integer, op: integer) {
       const left = getValue(a);
       const right = getValue(b);
-      console.assert(a !== b && left && right);
+      console.assert(a !== b && !!left && !!right);
       yyvalue.set(a, left.concat(right, op));
       yyvalue.delete(b);
     }

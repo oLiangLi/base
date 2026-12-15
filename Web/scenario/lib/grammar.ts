@@ -486,7 +486,7 @@ export class Context {
         for (const action of scenario.action_list_) {
           if (start_state !== action.start_) {
             start_state = action.start_;
-            console.assert(start_state.set_.size && 0 === start_state.ref_.size);
+            console.assert(start_state.set_.size !== 0 && 0 === start_state.ref_.size);
             generator.SetSconList([...start_state.set_].map((v) => v + 1));
           }
 

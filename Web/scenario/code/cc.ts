@@ -281,7 +281,7 @@ class Code {
   GenCode() {
     const title = `${String.fromCharCode(0xfeff /* BOM */)}/**\n * Auto generate, don't modify this file\n */`;
 
-    this.header_code_.push(title, "#include <stdint.h>");
+    this.header_code_.push(title, "#pragma once\n\n", "#include <stdint.h>");
     if (this.action_) this.header_code_.push(`#include <Interface/scenario.hpp>`);
     this.header_code_.push("");
 
