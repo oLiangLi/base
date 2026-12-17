@@ -186,4 +186,5 @@ async function Main() {
 
 Main().catch((err) => {
   console.error(`Error ${err}\n\t${err?.stack}`);
+  process.exit(1);
 });
